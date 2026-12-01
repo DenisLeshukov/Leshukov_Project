@@ -1,6 +1,7 @@
 ﻿@page "/SignUpPage"
 @using ExchangeApp.Other
 @inject UrlAddress client
+@inject NavigationManager Navigation
 @using ExchangeApp.Shared.DTOs
 
 
@@ -17,19 +18,35 @@
         <div class="input-fields">
             <div class="input-container">
                 <p>Имя</p>
-                <input @bind="user.Name" @bind:event="oninput" class="input-field" type="text" placeholder="Как к вам обращаться?"/>
+                <input @bind="user.Name" @bind:event="oninput" class="input-field @(errors.ContainsKey("Name") ? "invalid" : "")" type="text" placeholder="Как к вам обращаться?"/>
+                 @if (errors.ContainsKey("Name"))
+                {
+                    <span class="error">@errors["Name"][0]</span>
+                }
             </div>
             <div class="input-container">
                 <p>Пароль</p>
-                <input @bind="password" @bind:event="oninput" class="input-field" type="password" placeholder="Не менее 8 символов" />
+                <input @bind="user.Password" @bind:event="oninput" class="input-field @(errors.ContainsKey("Password") ? "invalid" : "")" type="password" placeholder="Не менее 8 символов" />
+                @if (errors.ContainsKey("Password"))
+                {
+                    <span class="error">@errors["Password"][0]</span>
+                }
              </div>
             <div class="input-container">
                 <p>Повторите пароль</p>
-                <input @bind="confirmPassword" @bind:event="oninput" class="input-field" type="password" />
+                <input @bind="user.ConfirmPassword" @bind:event="oninput" class="input-field @(errors.ContainsKey("ConfirmPassword") ? "invalid" : "")" type="password" />
+                @if (errors.ContainsKey("ConfirmPassword"))
+                {
+                    <span class="error">@errors["ConfirmPassword"][0]</span>
+                }
              </div>
              <div class="input-phone-container">
                 <p>Номер для связи</p>
-                <input @bind="user.Phone"  class="input-field-phone" @bind:event="oninput" type="tel" placeholder="+7 (123) 456-78-90" />
+                <input @bind="user.Phone" class="input-field-phone @(errors.ContainsKey("Phone") ? "invalid" : "")" @bind:event="oninput" type="tel" placeholder="+7 (123) 456-78-90" />
+                 @if (errors.ContainsKey("Phone"))
+                {
+                    <span class="error">@errors["Phone"][0]</span>
+                }
             </div>
         </div>
     </main>
@@ -39,32 +56,28 @@
 </div>
 
 @code {
-    private string password = "d";
-    private string confirmPassword = "d";
+    
+    private Dictionary<string, string[]> errors = new();
     private UserDTO user = new UserDTO();
     private async Task Register()
     {
-        try
+        errors.Clear();
+
+       
+        var response = await client.httpClient.PostAsJsonAsync("api/v1/auth/register", user);
+        if (!response.IsSuccessStatusCode)
         {
-
-
-            if (password != confirmPassword)
+            var result = await response.Content.ReadFromJsonAsync<ApiValidaton>();
+            if(result != null)
             {
-                return;
+                errors = result.Errors;
             }
+            return;
+        }
+        Navigation.NavigateTo("/HomePage");
+        
 
-            user.Password = confirmPassword;
-            var response = await client.httpClient.PostAsJsonAsync("api/v1/auth/register", user);
-            
-            if (!response.IsSuccessStatusCode)
-            {
-                var details = await response.Content.ReadAsStringAsync();
-                System.Diagnostics.Debug.WriteLine(details); 
-            }
-        }
-        catch(Exception ex)
-        {
-            System.Diagnostics.Debug.WriteLine($"ОШИБКА СЕТИ: {ex.Message}");
-        }
+        
+        
     }
 }

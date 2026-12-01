@@ -18,6 +18,7 @@ namespace ExchangeApp.API.Controllers
         [HttpPost("register")]
         public IActionResult Register(UserDTO user)
         {
+            
             _service.RegisterUser(user);
             return Ok();
         }

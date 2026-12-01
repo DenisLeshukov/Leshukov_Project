@@ -1,0 +1,99 @@
+﻿@page "/"
+@inject NavigationManager Navigation
+<div class="add-advert-page">
+
+    <main>
+
+        <section>
+            <p class="section-title">Добавьте фото</p>
+
+            <div class="photos">
+                <div class="photo">+</div>
+                <div class="photo"></div>
+                <div class="photo"></div>
+                <div class="photo"></div>
+                <div class="photo"></div>
+                <div class="photo"></div>
+            </div>
+        </section>
+
+        <div class="input-container">
+            <p>Название предмета</p>
+            <input class="input-field" type="text">
+        </div>
+        <div class="input-container">
+            <p>Место встречи</p>
+            <input class="input-field" type="text">
+        </div>
+
+        <div class="condition-container">
+            <p>Состояние</p>
+
+            <div class="condition">
+                <div class="old-condition"> <button class="btn-condition active">Б/У</button></div>
+                <div class="new-condition"> <button class="btn-condition">Новое</button></div>
+                <div class="other"> <button class="btn-condition">Любое</button></div>
+            </div>
+        </div>
+
+        <div class="input-container">
+            <p>Категория</p>
+           <input list="categories" class="input-field" placeholder="Введите категорию"/>
+
+            <datalist id="categories">
+                <option value="Екатеринбург"></option>
+                <option value="Москва"></option>
+                <option value="Санкт-Петербург"></option>
+                <option value="Казань"></option>
+            </datalist>
+        </div>
+
+        
+
+        <div class="input-container">
+            <p>Опишите свой предмет</p>
+            <textarea class="description"></textarea>
+        </div>
+
+        <button class="publish">Опубликовать</button>
+
+        
+
+    </main>
+    <footer>
+        <nav class="bottom-nav">
+
+            <button class="nav-item active"
+                    @onclick='() => Navigation.NavigateTo("/HomePage")'>
+                <img src="../images/home.png">
+            </button>
+
+            <button class="nav-item"
+                    @onclick='() => Navigation.NavigateTo("/SearchPage")'>
+                <img src="../images/loupe.png">
+            </button>
+
+            <button class="nav-item add"
+                    @onclick='() => Navigation.NavigateTo("/AddAdvert")'>
+                <img src="../images/plus.png">
+            </button>
+
+            <button class="nav-item"
+                    @onclick='() => Navigation.NavigateTo("/MessagesPage")'>
+                <img src="../images/chat.png">
+
+            </button>
+
+            <button class="nav-item"
+                    @onclick='() => Navigation.NavigateTo("/ProfilePage")'>
+                <img src="../images/user.png">
+            </button>
+
+        </nav>
+    </footer>
+</div>
+
+
+@code {
+
+}

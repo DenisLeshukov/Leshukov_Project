@@ -1,5 +1,6 @@
 ﻿@page "/loginPage"
 @inject UrlAddress client
+@inject NavigationManager Navigation
 <div class="login-page">
     <header class="page-header">
         <h1>Вход</h1>
@@ -9,11 +10,19 @@
         <div class="input-fields">
             <div class="input_phone">
                 <h3>Номер для входа</h3>
-                <input @bind="phone" @bind:event="oninput" type="tel" placeholder="+7 (123)-456-78-90" />
+                <input @bind="phone" class="@(errors.ContainsKey("Phone") ? "invalid" : "")" @bind:event="oninput" type="tel" placeholder="+7 (123)-456-78-90" />
+                @if (errors.ContainsKey("Phone"))
+                {
+                    <span>@errors["Phone"][0]</span>
+                }
             </div>
             <div class="input_password">
                 <h3>Пароль</h3>
-                <input @bind="password" @bind:event="oninput" type="password" />
+                <input @bind="password" class="@(errors.ContainsKey("Password") ? "invalid" : "")" @bind:event="oninput" type="password" />
+                @if (errors.ContainsKey("Password"))
+                {
+                    <span>@errors["Password"][0]</span>
+                }
                 <a>Забыли пароль?</a>
             </div>
         </div>
@@ -21,39 +30,30 @@
 
     <footer class="page-footer">
         <button @onclick="Login" class="button-login">Войти</button>
-        <p>@message</p>
     </footer>
 </div>
 
 @code {
-    private string phone = "";
-    private string password = "";
+    private Dictionary<string, string[]> errors = new();
     private LoginDTO user = new LoginDTO();
-    private string message = "";
+    private string password = "12345678";
+    private string phone = "12345678900";
     public async Task Login()
     {
-        try
+        errors.Clear();
+        user.Password = password;
+        user.Phone = phone;
+        var response = await client.httpClient.PostAsJsonAsync(
+        "api/v1/auth/login", user);
+
+        if (!response.IsSuccessStatusCode)
         {
-
-
-            user.Password = password;
-            user.Phone = phone;
-            var response = await client.httpClient.PostAsJsonAsync(
-            "api/v1/auth/login", user
-        );
-
-            if (response.IsSuccessStatusCode)
-            {
-                message = "Успешный вход!";
-            }
-            else if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
-            {
-                message = "Неуспешный вход!";
-            }
+            var result = await response.Content.ReadFromJsonAsync<ApiValidaton>();
+            errors = result.Errors;
+            return;
         }
-        catch(Exception ex)
-        {
-            message = ex.ToString();
-        }
-    }
+        Navigation.NavigateTo("/HomePage");
+
+        
+    }   
 }

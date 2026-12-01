@@ -8,7 +8,7 @@ namespace ExchangeApp.API.Services
     public class AuthService
     {
         private readonly IPasswordHasher<User> _hasher;
-        private readonly List<User> _users;
+        
         private readonly ApplicationDbContext _db;
         public AuthService(IPasswordHasher<User> hasher, ApplicationDbContext db)
         {
@@ -18,12 +18,11 @@ namespace ExchangeApp.API.Services
         public bool RegisterUser(UserDTO user)
         {
 
-
             var _user = new User
             {
                 Name = user.Name,
-                Email = user.Email,
                 Phone = user.Phone,
+                Email = null,
                 PasswordHash = user.Password,
                 Rate = null,
                 RegistrationDate = DateOnly.FromDateTime(DateTime.Now),
@@ -51,7 +50,7 @@ namespace ExchangeApp.API.Services
             {
                 return false;
             }
-            Console.WriteLine("norm");
+            
             return true;
         }
     }

@@ -1,5 +1,15 @@
 [
   {
+    "ContainingType": "ExchangeApp.API.Controllers.Home",
+    "Method": "GetAll",
+    "RelativePath": "adverts",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "ExchangeApp.API.Controllers.Auth",
     "Method": "Login",
     "RelativePath": "api/v1/auth/login",

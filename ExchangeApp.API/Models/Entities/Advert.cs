@@ -12,6 +12,7 @@ public partial class Advert
     public int CategoryId { get; set; }
 
     public int StatusId { get; set; }
+    public string Address { get; set; } = null!;
 
     public string Title { get; set; } = null!;
 

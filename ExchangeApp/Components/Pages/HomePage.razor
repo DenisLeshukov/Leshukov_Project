@@ -1,0 +1,72 @@
+﻿@page "/HomePage"
+@inject UrlAddress client
+@inject NavigationManager Navigation
+
+<div class="home-page">
+    <header>
+        
+        <h1>Подобрали на ваш вкус</h1>
+    </header>
+    <main>
+        <div class="scroll-container">
+            @foreach (var advert in adverts)
+            {
+
+
+                <div class="card">
+                    <div class="image-card">
+
+                </div>
+                <div class="info-card">
+                    <p class="title">@advert.Title</p>
+                    <p class="geo">@advert.Address</p>
+                    <button>Сообщение</button>
+                </div>
+            </div>
+            }
+        </div>
+    </main>
+    <footer class="home-footer">
+        <nav class="bottom-nav">
+
+            <button class="nav-item active"
+                    @onclick='() => Navigation.NavigateTo("/HomePage")'><img src="../images/home.png">
+            </button>
+
+            <button class="nav-item"
+                    @onclick='() => Navigation.NavigateTo("/SearchPage")'>
+                <img src="../images/loupe.png">
+            </button>
+
+            <button class="nav-item add"
+                    @onclick='() => Navigation.NavigateTo("/AddAdvert")'>
+                <img src="../images/plus.png">
+            </button>
+
+            <button class="nav-item"
+                    @onclick='() => Navigation.NavigateTo("/MessagesPage")'>
+                <img src="../images/chat.png">
+                
+            </button>
+
+            <button class="nav-item"
+                    @onclick='() => Navigation.NavigateTo("/ProfilePage")'>
+                <img src="../images/user.png">
+            </button>
+
+        </nav>
+    </footer>
+
+</div>
+    @code {
+    private List<AdvertDTO> adverts = new();
+    protected override async Task OnInitializedAsync()
+    {
+        await GetAll();
+    }
+    private async Task GetAll()
+    {
+        //List<AdvertDTO> adverts = await client.httpClient.GetFromJsonAsync<List<AdvertDTO>>("api/v1/home/adverts") ?? new(); ;
+        
+    }
+}

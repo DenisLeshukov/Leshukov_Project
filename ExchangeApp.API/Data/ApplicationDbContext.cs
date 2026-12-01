@@ -60,6 +60,8 @@ public partial class ApplicationDbContext : DbContext
                 .HasColumnName("condition");
             entity.Property(e => e.CreatedAt).HasColumnName("created_at");
             entity.Property(e => e.Description).HasColumnName("description");
+            entity.Property(e => e.Address).HasColumnName("address")
+                .HasMaxLength(100);
             entity.Property(e => e.DesiredItem)
                 .HasMaxLength(100)
                 .HasColumnName("desired_item");
